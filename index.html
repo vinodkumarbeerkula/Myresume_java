@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vinod Kumar Beerkula - Senior Full Stack Java Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #dbeafe;
+      --secondary: #0f172a;
+      --accent: #22c55e;
+      --bg: #0b1120;
+      --card-bg: #020617;
+      --chip-bg: #1e293b;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #1d4ed8 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      max-width: 960px;
+      width: 100%;
+      background: linear-gradient(135deg, #020617 0%, #020617 40%, #111827 100%);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .header {
+      display: flex;
+      padding: 28px 32px 20px;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 55%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      border: 2px solid rgba(129, 140, 248, 0.5);
+      background: radial-gradient(circle at 30% 30%, #38bdf8 0, #2563eb 40%, #0f172a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 24px;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.6);
+      flex-shrink: 0;
+    }
+
+    .avatar span {
+      font-size: 34px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .headline {
+      flex: 1;
+    }
+
+    .headline h1 {
+      font-size: 28px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      margin-bottom: 4px;
+    }
+
+    .headline h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 10px;
+    }
+
+    .headline .summary-line {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .contact {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .contact span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .contact span strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .badge-availability {
+      margin-left: auto;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ecfdf5;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 12px;
+      }
+      .header {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .badge-availability {
+        margin-left: 0;
+        margin-top: 6px;
+      }
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      padding: 20px 24px 26px;
+    }
+
+    @media (max-width: 880px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #a5b4fc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #38bdf8, #6366f1);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.9);
+      font-size: 11px;
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--chip-bg);
+      color: #e5e7eb;
+      font-size: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      white-space: nowrap;
+    }
+
+    .chip.primary {
+      border-color: rgba(37, 99, 235, 0.7);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(30, 64, 175, 0.4));
+    }
+
+    .chip.accent {
+      border-color: rgba(34, 197, 94, 0.7);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(21, 128, 61, 0.35));
+    }
+
+    .summary-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .experience-item {
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.22), rgba(15, 23, 42, 0.9) 50%);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .experience-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .experience-role {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .experience-company {
+      font-size: 12px;
+      color: #93c5fd;
+    }
+
+    .experience-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .experience-meta span {
+      margin-right: 10px;
+    }
+
+    .tech-stack {
+      font-size: 11px;
+      color: #c4b5fd;
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    .experience-list {
+      margin-left: 16px;
+      margin-top: 4px;
+    }
+
+    .experience-list li {
+      font-size: 11px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      line-height: 1.5;
+    }
+
+    .education-item {
+      font-size: 12px;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .education-item span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .skills-group {
+      margin-bottom: 10px;
+    }
+
+    .skills-group-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #bfdbfe;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .skills-group-body {
+      font-size: 11px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="avatar">
+        <span>VB</span>
+      </div>
+      <div class="headline">
+        <h1>Vinod Kumar Beerkula</h1>
+        <h2>Senior Full Stack Java Developer</h2>
+        <p class="summary-line">
+          10+ years building scalable Java, Spring, and cloud-native solutions with a strong focus on automation, mainframe integration, and production-ready delivery.
+        </p>
+        <div class="contact">
+          <span><strong>Email</strong> vinodkumarbeerkula@gmail.com</span>
+          <span><strong>Phone</strong> (470) 461-9745</span>
+          <span><strong>Location</strong> Alpharetta, Atlanta, GA</span>
+          <span><strong>Work Type</strong> Remote / Hybrid / On-site</span>
+          <div class="badge-availability">Open To Opportunities</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BODY -->
+    <div class="content">
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- SUMMARY -->
+        <section class="section">
+          <div class="section-title">Professional Summary</div>
+          <p class="summary-text">
+            Senior Java Developer with 10+ years of experience designing and building enterprise applications using Java, J2EE, Spring, Hibernate, Python, and AWS cloud services.[file:21]
+            Proven track record in automating complex business workflows, integrating mainframe systems, and delivering robust, production-ready solutions that improve efficiency and reduce manual effort.[file:21]
+          </p>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="section">
+          <div class="section-title">Experience</div>
+
+          <!-- Elevance Health 2021–Present -->
+          <div class="experience-item">
+            <div class="experience-header">
+              <div>
+                <div class="experience-role">Senior Java Developer</div>
+                <div class="experience-company">Elevance Health</div>
+              </div>
+              <div class="experience-meta">
+                <span>Atlanta, GA</span>
+                <span>Jun 2021 – Present</span>
+              </div>
+            </div>
+            <div class="tech-stack">
+              Java, Spring, Hibernate, Microservices, Maven, AWS (EC2, RDS, S3, EKS, Lambda, IAM, CloudWatch), MySQL, REST
+            </div>
+            <ul class="experience-list">
+              <li>Developed and maintained “Open Connect”, an automation platform on top of mainframe applications to streamline and accelerate claims adjudication.[file:21]</li>
+              <li>Integrated with external Blue2 services and implemented mainframe automation using Configure IDE, reducing manual intervention and processing time.[file:21]</li>
+              <li>Implemented edit and non-edit automation modes to handle both single and multiple claim edit codes for broader processing coverage.[file:21]</li>
+              <li>Designed Spring- and Hibernate-based edit flows and DAO layers for scalable, maintainable claim processing logic.[file:21]</li>
+              <li>Configured and managed AWS infrastructure (EC2, RDS, S3, CloudWatch, EKS, Lambda, IAM) to support secure, highly available applications.[file:21]</li>
+              <li>Built Spring Batch and scheduler-based automation for mainframe claims, backups, and reporting, significantly reducing manual workload.[file:21]</li>
+              <li>Implemented Kafka-based messaging with Spring Boot microservices to improve data throughput and system responsiveness.[file:21]</li>
+            </ul>
+          </div>
+
+          <!-- Elevance Health 2019–2021 -->
+          <div class="experience-item">
+            <div class="experience-header">
+              <div>
+                <div class="experience-role">Senior Java Developer</div>
+                <div class="experience-company">Elevance Health</div>
+              </div>
+              <div class="experience-meta">
+                <span>Atlanta, GA</span>
+                <span>Nov 2019 – Jun 2021</span>
+              </div>
+            </div>
+            <div class="tech-stack">
+              Spring, Hibernate, HTML5, CSS3, JavaScript (ES6), JSP, MySQL, SMTP, Spring Scheduler, Maven, Git, Jenkins
+            </div>
+            <ul class="experience-list">
+              <li>Developed a web application using Spring, Hibernate, and SMTP libraries to automate daily business notifications and inventory reporting.[file:21]</li>
+              <li>Enabled secure, application-driven database backup operations, improving data protection and operational resilience.[file:21]</li>
+              <li>Managed IAM roles and policies alongside AWS services like SNS, S3, and Lambda for secure, scalable notification and reporting pipelines.[file:21]</li>
+              <li>Implemented serverless reporting workflows using Lambda and CloudWatch Events to eliminate infrastructure management overhead.[file:21]</li>
+              <li>Built multi-threaded background processes and scheduled jobs to generate and deliver dynamic reports and visualizations for business stakeholders.[file:21]</li>
+            </ul>
+          </div>
+
+          <!-- Bank of America -->
+          <div class="experience-item">
+            <div class="experience-header">
+              <div>
+                <div class="experience-role">Java Developer</div>
+                <div class="experience-company">Bank of America</div>
+              </div>
+              <div class="experience-meta">
+                <span>Atlanta, GA</span>
+                <span>Sep 2017 – Nov 2019</span>
+              </div>
+            </div>
+            <div class="tech-stack">
+              Java, Spring MVC, Hibernate, AngularJS, ITEXT, REST, Oracle, MySQL, Maven, Apache TomEE
+            </div>
+            <ul class="experience-list">
+              <li>Configured and developed Spring MVC-based web applications with layered POJO, Service, DAO, and Model architectures.[file:21]</li>
+              <li>Built secure RESTful APIs and core modules to automate commercial mortgage and loan due report generation using ITEXT.[file:21]</li>
+              <li>Implemented Hibernate-based ORM, optimized Oracle queries, and designed templates and pages for high-performance enterprise reporting.[file:21]</li>
+              <li>Delivered interactive UI components and validations using AngularJS and JSP for internal stakeholders.[file:21]</li>
+            </ul>
+          </div>
+
+          <!-- Visog -->
+          <div class="experience-item">
+            <div class="experience-header">
+              <div>
+                <div class="experience-role">Software Engineer</div>
+                <div class="experience-company">Visog</div>
+              </div>
+              <div class="experience-meta">
+                <span>India</span>
+                <span>Jul 2015 – Jul 2017</span>
+              </div>
+            </div>
+            <div class="tech-stack">
+              Spring MVC, Java, Hibernate, AngularJS, MySQL, Google Console API
+            </div>
+            <ul class="experience-list">
+              <li>Developed automated resume filtering, upload, parsing, and screening features to streamline recruitment workflows.[file:21]</li>
+              <li>Integrated Google Console API for secure authentication and improved portal accessibility.[file:21]</li>
+              <li>Built advanced job search, filtering, and application tracking flows for job seekers and employers.[file:21]</li>
+              <li>Implemented role-based UI customizations and layered Spring/Hibernate backends for scalable job portal solutions.[file:21]</li>
+              <li>Delivered multiple UI projects including company, job portal, and services websites.[file:21]</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <!-- TECHNICAL SKILLS -->
+        <section class="section">
+          <div class="section-title">Technical Skills</div>
+
+          <div class="skills-group">
+            <div class="skills-group-title">Languages & Frameworks</div>
+            <div class="skills-group-body">
+              Java, Python, C; Spring (Boot, MVC, Security), J2EE, Hibernate.[file:21]
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <div class="skills-group-title">Web & APIs</div>
+            <div class="skills-group-body">
+              HTML5, CSS3, Bootstrap, JavaScript (ES6), JSP; REST, SOAP (Axis, CXF, Jersey).[file:21]
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <div class="skills-group-title">Cloud & DevOps</div>
+            <div class="skills-group-body">
+              AWS (EC2, S3, EKS, Lambda, IAM, RDS, CloudWatch, SNS, SQS), Docker, Kubernetes (EKS), Jenkins, SonarQube, Git, Bitbucket, GitHub, Maven, Gradle.[file:21]
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <div class="skills-group-title">Data & Messaging</div>
+            <div class="skills-group-body">
+              Oracle, MySQL, SQL Server, MongoDB; Kafka, AWS SNS.[file:21]
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <div class="skills-group-title">Testing & Tools</div>
+            <div class="skills-group-body">
+              JUnit, Selenium, Postman, Log4j; IntelliJ, Eclipse, VS Code, Toad, BladeLogic, Putty, UltraEdit, Dreamweaver, Notepad++, Jira.[file:21]
+            </div>
+          </div>
+
+          <div class="chips" style="margin-top:6px;">
+            <span class="chip primary">Microservices</span>
+            <span class="chip accent">Cloud-native</span>
+            <span class="chip">Mainframe Automation</span>
+            <span class="chip">CI/CD Pipelines</span>
+          </div>
+        </section>
+
+        <!-- HIGHLIGHTED DOMAINS -->
+        <section class="section">
+          <div class="section-title">Focus Areas</div>
+          <div class="chips">
+            <span class="chip primary">Claims Automation</span>
+            <span class="chip primary">Enterprise Reporting</span>
+            <span class="chip accent">Event-driven Architectures</span>
+            <span class="chip">Serverless Workflows</span>
+            <span class="chip">Performance Optimization</span>
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="section">
+          <div class="section-title">Education</div>
+          <div class="education-item">
+            B.Tech in Computer Science and Engineering[file:21]
+            <span>Kasireddy Narayan Reddy College of Engineering and Research, Hyderabad – 2015[file:21]</span>
+          </div>
+        </section>
+
+        <!-- EXTRA PROJECTS -->
+        <section class="section">
+          <div class="section-title">Selected UI Projects</div>
+          <p class="summary-text">
+            Delivered multiple web applications including corporate, job portal, cinema, consultancy, and travel websites, applying modern HTML/CSS, JavaScript, and Spring-based backends.[file:21]
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
